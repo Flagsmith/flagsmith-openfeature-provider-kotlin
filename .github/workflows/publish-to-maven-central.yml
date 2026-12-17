@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: maven-central
 
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -21,7 +25,7 @@ jobs:
         uses: ./.github/actions/prepare-gradle
 
       - name: Publish to Maven Central
-        run: ./gradlew provider:publishAndReleaseToMavenCentral
+        run: ./gradlew provider:publishAndReleaseToMavenCentral -Psigstore
         env:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}

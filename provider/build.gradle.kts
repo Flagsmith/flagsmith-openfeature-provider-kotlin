@@ -12,6 +12,12 @@ plugins {
     id("com.vanniktech.maven.publish")
 }
 
+// Only sign with sigstore when the property is present (e.g. in the publish workflow)
+// to prevent local builds that don't have access to an OIDC identity from hanging.
+if (providers.gradleProperty("sigstore").isPresent) {
+    apply(plugin = "dev.sigstore.sign")
+}
+
 val versionNumber: String by lazy {
     val stdout = ByteArrayOutputStream()
     rootProject.exec {
